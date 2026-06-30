@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>onix.juegos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MENU -->
+<div id="menuBtn" onclick="toggleMenu()">☰</div>
+
+<div id="sidebar">
+  <h2>menu</h2>
+
+  <button onclick="showSection('home')">Inicio</button>
+  <button onclick="showSection('games')">Minijuegos</button>
+  <button onclick="showSection('anon')">Mensajes Anónimos</button>
+  <button onclick="showSection('chat')">Chat Global</button>
+  <button onclick="showSection('profile')">Perfil</button>
+  <button onclick="showSection('vip')">VIP</button>
+  <button onclick="showSection('soon')">Próximamente</button>
+  <button onclick="buyVIP()">Comprar VIP (50🪙)</button>
+  <button onclick="changeAccount()">Cambiar Cuenta</button>
+  <button onclick="showSection('support')">Soporte</button>
+  <button onclick="showSection('ideas')">Ideas</button>
+  <button onclick="adminAccess()">Panel Admin</button>
+
+  <hr>
+
+  <div class="creators">
+    <p>Creadores:</p>
+    <p>Onix</p>
+    <p>Cosmo</p>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<section id="loginSection" class="section active">
+  <div class="card">
+    <h1>onix</h1>
+
+    <input id="username" placeholder="Usuario">
+    <input id="password" type="password" placeholder="Contraseña">
+
+    <label>
+      <input type="checkbox" id="rememberMe">
+      Siempre recordarme
+    </label>
+
+    <button onclick="login()">Entrar / Registrarse</button>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="section">
+  <div class="card">
+    <h1 id="welcomeText">Bienvenido</h1>
+    <p id="coinsDisplay">🪙 0</p>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="section">
+  <div class="card">
+    <h2>Minijuegos</h2>
+
+    <button onclick="startQuiz()">¿Quién me conoce más?</button>
+    <button onclick="comingSoon()">Confesiones</button>
+    <button onclick="comingSoon()">Verdad o Reto</button>
+    <button onclick="comingSoon()">Compatibilidad</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div class="card">
+    <h2>¿Quién me conoce más?</h2>
+
+    <div id="quizContainer"></div>
+
+    <button onclick="submitQuiz()">Finalizar</button>
+
+    <div id="quizResult"></div>
+  </div>
+</section>
+
+<!-- MENSAJES -->
+<section id="anon" class="section">
+  <div class="card">
+    <h2>Mensaje Anónimo</h2>
+
+    <input id="targetUser" placeholder="Usuario destino">
+    <textarea id="anonMessage" placeholder="Escribe mensaje"></textarea>
+
+    <button onclick="sendAnon()">Enviar</button>
+
+    <div id="messages"></div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="section">
+  <div class="card">
+    <h2>Chat Global 🌍</h2>
+
+    <div id="chatMessages"></div>
+
+    <input id="chatInput" placeholder="Escribe mensaje">
+    <button onclick="sendChat()">Enviar</button>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section id="profile" class="section">
+  <div class="card">
+    <h2>Perfil</h2>
+    <div id="profileData"></div>
+  </div>
+</section>
+
+<!-- VIP -->
+<section id="vip" class="section">
+  <div class="card">
+    <h2>VIP</h2>
+    <p id="vipStatus">No VIP</p>
+  </div>
+</section>
+
+<!-- PROXIMAMENTE -->
+<section id="soon" class="section">
+  <div class="card">
+    <h2>Próximamente</h2>
+
+    <img id="soonImg1">
+    <p id="soonTitle1"></p>
+
+    <img id="soonImg2">
+    <p id="soonTitle2"></p>
+  </div>
+</section>
+
+<!-- SOPORTE -->
+<section id="support" class="section">
+  <div class="card">
+    <h2>Soporte</h2>
+    <p id="supportMail">soporte@gmail.com</p>
+  </div>
+</section>
+
+<!-- IDEAS -->
+<section id="ideas" class="section">
+  <div class="card">
+    <h2>Ideas</h2>
+    <p id="ideasMail">ideas@gmail.com</p>
+  </div>
+</section>
+
+<!-- PANEL ADMIN -->
+<section id="admin" class="section">
+  <div class="card">
+    <h2>Panel Admin</h2>
+
+    <button onclick="adminGiveHelper()">Dar Ayudante</button>
+    <button onclick="adminGiveMod()">Dar Moderador</button>
+    <button onclick="adminBan()">Banear Usuario</button>
+    <button onclick="adminGiveVIP()">Dar VIP</button>
+    <button onclick="adminViewUser()">Ver Perfil Usuario</button>
+    <button onclick="adminEditSupport()">Editar Soporte</button>
+    <button onclick="adminEditIdeas()">Editar Ideas</button>
+    <button onclick="adminEditUpcoming()">Editar Próximos</button>
+    <button onclick="viewFlaggedMessages()">Mensajes Inapropiados</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
